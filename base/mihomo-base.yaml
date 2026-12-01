@@ -14,10 +14,7 @@ dns:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
   nameserver-policy:
-    # 非中国大陆及 GFW GeoSite 域名使用 fallback DoH，并通过 Proxy 组连接。
-    'geosite:geolocation-!cn':
-      - 'https://dns.google/dns-query#Proxy'
-      - 'https://cloudflare-dns.com/dns-query#Proxy'
+    # GFW GeoSite 域名使用 fallback DoH，并通过 Proxy 组连接。
     'geosite:gfw':
       - 'https://dns.google/dns-query#Proxy'
       - 'https://cloudflare-dns.com/dns-query#Proxy'
