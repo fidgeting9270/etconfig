@@ -9,6 +9,11 @@ dns:
   nameserver:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    # GeoSite 标记为非中国大陆的域名默认走 Proxy，对这类域名直接使用 fallback DoH。
+    'geosite:geolocation-!cn':
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
   fallback:
     - https://dns.google/dns-query
     - https://cloudflare-dns.com/dns-query
