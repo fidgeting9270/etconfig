@@ -19,16 +19,6 @@ dns:
     'geosite:cn':
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
-  fallback:
-    - 'https://dns.google/dns-query#Proxy'
-    - 'https://cloudflare-dns.com/dns-query#Proxy'
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    ipcidr:
-      - 240.0.0.0/4
-      - 127.0.0.1/32
-      - 0.0.0.0/32
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
 
