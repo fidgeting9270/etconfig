@@ -9,17 +9,21 @@ dns:
   nameserver:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
+  # 代理节点域名使用国内 DoH 解析，避免代理 DNS 出现回环。
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
   nameserver-policy:
-    # GeoSite 标记为非中国大陆的域名默认走 Proxy，对这类域名直接使用 fallback DoH。
+    # 非中国大陆及 GFW GeoSite 域名使用 fallback DoH，并通过 Proxy 组连接。
     'geosite:geolocation-!cn':
-      - https://dns.google/dns-query
-      - https://cloudflare-dns.com/dns-query
+      - 'https://dns.google/dns-query#Proxy'
+      - 'https://cloudflare-dns.com/dns-query#Proxy'
     'geosite:gfw':
-      - https://dns.google/dns-query
-      - https://cloudflare-dns.com/dns-query
+      - 'https://dns.google/dns-query#Proxy'
+      - 'https://cloudflare-dns.com/dns-query#Proxy'
   fallback:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
+    - 'https://dns.google/dns-query#Proxy'
+    - 'https://cloudflare-dns.com/dns-query#Proxy'
   fallback-filter:
     geoip: true
     geoip-code: CN
