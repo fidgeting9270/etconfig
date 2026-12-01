@@ -10,6 +10,7 @@ dns:
   nameserver:
     - 'https://dns.google/dns-query#Proxy'
     - 'https://cloudflare-dns.com/dns-query#Proxy'
+    - 'https://edge.1molchuan.top/linuxdo#DIRECT'
   # 代理节点域名使用国内 DoH 解析，避免代理 DNS 出现回环。
   proxy-server-nameserver:
     - https://doh.pub/dns-query
