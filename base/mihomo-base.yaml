@@ -7,7 +7,7 @@ dns:
     - https://223.6.6.6/dns-query
   use-hosts: true
   nameserver:
-    - https://sm2.doh.pub/dns-query
+    - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
   fallback:
     - https://dns.google/dns-query
