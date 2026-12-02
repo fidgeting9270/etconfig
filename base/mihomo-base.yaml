@@ -36,8 +36,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
 
-port: 7890
-socks-port: 7891
+mixed-port: 0
 allow-lan: true
 mode: rule
 log-level: info
