@@ -37,7 +37,7 @@ dns:
   fake-ip-range: 198.18.0.1/16
 
 mixed-port: 0
-allow-lan: true
+allow-lan: false
 mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
