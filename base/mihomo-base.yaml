@@ -33,7 +33,7 @@ dns:
       - 240.0.0.0/4
       - 127.0.0.1/32
       - 0.0.0.0/32
-  enhanced-mode: redir-host
+  enhanced-mode: fake-ip
 
 port: 7890
 socks-port: 7891
