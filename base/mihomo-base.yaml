@@ -19,15 +19,13 @@ dns:
   # 局域网域名交给系统 DNS；非中国大陆和 GFW 域名使用境外 DoH。
   nameserver-policy:
     'geosite:private': system
-    'geosite:geolocation-!cn':
-      - https://dns.google/dns-query
-      - https://cloudflare-dns.com/dns-query
     'geosite:gfw':
       - https://dns.google/dns-query
       - https://cloudflare-dns.com/dns-query
-  # 境外 DoH 返回异常或超时时，同时使用 edge DoH 直连查询。
+  # 备用境外 DoH；不使用 edge DNS。
   fallback:
-    - https://edge.1molchuan.top/linuxdo
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
   fallback-lazy-query: false
   fallback-filter:
     geoip: true
