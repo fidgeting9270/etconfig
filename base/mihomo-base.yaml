@@ -12,6 +12,9 @@ dns:
   nameserver:
     - 'https://dns.google/dns-query#RULES'
     - 'https://cloudflare-dns.com/dns-query#RULES'
+  # 节点服务器域名专用解析器，走 edge DoH 直连。
+  proxy-server-nameserver:
+    - 'https://edge.1molchuan.top/linuxdo#DIRECT'
   # 局域网和校园网内部域名交给系统 DNS，以使用网络下发的解析器。
   # 命中 GeoSite 中国大陆域名的查询使用国内 DoH。
   nameserver-policy:
