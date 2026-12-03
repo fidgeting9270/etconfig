@@ -4,29 +4,30 @@ ipv6: true
 dns:
   enable: true
   ipv6: true
+  respect-rules: true
   default-nameserver:
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
   use-hosts: true
-  # 默认使用国内 DoH，并直连访问。
+  # 默认使用国内 DoH；respect-rules 控制其连接出站。
   nameserver:
-    - 'https://doh.pub/dns-query#DIRECT'
-    - 'https://dns.alidns.com/dns-query#DIRECT'
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
   # 节点服务器域名专用解析器，走 edge DoH 直连。
   proxy-server-nameserver:
-    - 'https://edge.1molchuan.top/linuxdo#DIRECT'
+    - https://edge.1molchuan.top/linuxdo
   # 局域网域名交给系统 DNS；非中国大陆和 GFW 域名使用境外 DoH。
   nameserver-policy:
     'geosite:private': system
     'geosite:geolocation-!cn':
-      - 'https://dns.google/dns-query#RULES'
-      - 'https://cloudflare-dns.com/dns-query#RULES'
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
     'geosite:gfw':
-      - 'https://dns.google/dns-query#RULES'
-      - 'https://cloudflare-dns.com/dns-query#RULES'
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
   # 境外 DoH 返回异常或超时时，同时使用 edge DoH 直连查询。
   fallback:
-    - 'https://edge.1molchuan.top/linuxdo#DIRECT'
+    - https://edge.1molchuan.top/linuxdo
   fallback-lazy-query: false
   fallback-filter:
     geoip: true
