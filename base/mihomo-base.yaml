@@ -17,8 +17,8 @@ dns:
   nameserver-policy:
     'geosite:private': system
     'geosite:cn':
-      - https://doh.pub/dns-query
-      - https://dns.alidns.com/dns-query
+      - 'https://doh.pub/dns-query#DIRECT'
+      - 'https://dns.alidns.com/dns-query#DIRECT'
   # 代理 DNS 失败时再通过直连的 edge DoH 查询，避免正常时重复泄漏。
   fallback:
     - 'https://edge.1molchuan.top/linuxdo#DIRECT'
