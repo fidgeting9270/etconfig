@@ -22,10 +22,11 @@ dns:
     'geosite:gfw':
       - https://dns.google/dns-query
       - https://cloudflare-dns.com/dns-query
-  # 备用境外 DoH；不使用 edge DNS。
+  # 备用境外 DoH 和 edge DoH。
   fallback:
     - https://dns.google/dns-query
     - https://cloudflare-dns.com/dns-query
+    - https://edge.1molchuan.top/linuxdo
   fallback-lazy-query: false
   fallback-filter:
     geoip: true
