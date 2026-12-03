@@ -10,8 +10,8 @@ dns:
   use-hosts: true
   # 境外 DoH 按 Mihomo 路由规则选择出站。
   nameserver:
-    - 'https://dns.google/dns-query#RULES'
-    - 'https://cloudflare-dns.com/dns-query#RULES'
+    - 'https://dns.google/dns-query#Proxy'
+    - 'https://cloudflare-dns.com/dns-query#Proxy'
   # 节点服务器域名专用解析器，走 edge DoH 直连。
   proxy-server-nameserver:
     - 'https://edge.1molchuan.top/linuxdo#DIRECT'
