@@ -1,0 +1,2 @@
+payload:
+  - 'AND,((DOMAIN-SUFFIX,cloudflare-ech.com),(NOT,((GEOIP,CLOUDFLARE))))'
